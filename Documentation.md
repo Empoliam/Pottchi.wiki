@@ -85,3 +85,32 @@ Target volume of this supercell
 Target surface of this supercell
 ### `LOAD_COLOUR,<int>`
 Maximum value 255. When loading in the PGM file for this config, the software will look for pixels with this greyscale value to initialize the subcells of this supercell.
+
+##Cell transformation events
+These are events in which cells change their type after a desired time or after another event occurs. Start with `EVENT_DEFINE,<ID>`, end with `END_EVENT`.
+### `TIME_MEAN,<double>`
+Mean number of hours between the event timer starting, and the event occurring
+### `TIME_SD,<double>`
+Standard deviation of hours between timer start and event trigger
+### `TRANSFORM_FROM,<int>`
+Cell type to convert into new type
+### `TRANSFORM_TO,<int>`
+New cell type
+### `TRANSFORM_TYPE,<int>
+Transform mechanism
+* 0 - All cells of the target type will become the destination type
+* 1 - Cells will transform if they are contacting a certain type of cell
+* 2 - Cells transform with a given probability
+### `TRANSFORM_DATA,<int>
+Extra information for transform mechanism
+* 0 - No extra data
+* 1 - gives the cell that needs to be in contact for a transformation
+* 2 - gives the probability of a given cell transforming, in percent
+### `WAIT_FOR_OTHER,<bool>`
+Should another event occur before the timer starts? If not, start timer on simulation begin.
+### `EVENT_TO_WAIT,<int>`
+If wait is true, wait for the desired event to trigger
+### `UPDATE_COLOUR,<bool>`
+Should a new colour be generated after this cell changes?
+### `UPDATE_DIV,<bool>`
+Should a new division time be generated for this cell after the change?
