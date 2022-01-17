@@ -17,7 +17,7 @@ To run the test demo in the above configuration, simply run `.\Pottchi.exe .\dem
 
 There is no mandated order to setting up the config, but it's generally sensible to set the simulation parameters first. If not, then you might find that timings are totally wrong, because the "MCS_HOUR_EST" parameter is used to determine things like cell divisions, and if you don't set it first, it will default to something else and cause problems. All booleans are 0 for false, 1 for true.
 
-# Simualtion parameters
+## Simulation parameters
 
 All have the prefix SIM_PARAM
 
@@ -65,3 +65,23 @@ Type of division to undergo.
 * 0 - Mitosis on random axis
 * 1 - Short axis mitosis
 * 2 - Short axis cleavage
+
+## Colour scheme definition
+Begin with `COLOUR_SCHEME,<id>`, end with END_COLOUR. Use a unique id. Max value 255, min value 0. Each RGB value is randomly selected from between the limits when a new colour is generated from a given scheme.
+### `R,<int>,<int>`
+Red bounds, min and max
+### `G,<int>,<int>`
+Green bounds, min and max
+### `B,<int>,<int>`
+Blue bounds, min and max
+
+## Manual supercell definitions
+Begin with `SUPERCEL,<id>`, end with `END_SUPER`. These are all of the manually defined supercells that will exist in the simulation. If you want a particular cell to exist at any point, define it here. This guarantees a given ID for that supercell, so it can be referenced, along with specific cell parameters, like an initial target volume.
+### `TYPE,<int>`
+The type of cell this supercell should be
+### `INITIAL_VOLUME,<int>`
+Target volume of this supercell
+### `INITIAL_LENGTH,<int>`
+Target surface of this supercell
+### `LOAD_COLOUR,<int>`
+Maximum value 255. When loading in the PGM file for this config, the software will look for pixels with this greyscale value to initialize the subcells of this supercell.
