@@ -96,12 +96,12 @@ Standard deviation of hours between timer start and event trigger
 Cell type to convert into new type
 ### `TRANSFORM_TO,<int>`
 New cell type
-### `TRANSFORM_TYPE,<int>
+### `TRANSFORM_TYPE,<int>`
 Transform mechanism
 * 0 - All cells of the target type will become the destination type
 * 1 - Cells will transform if they are contacting a certain type of cell
 * 2 - Cells transform with a given probability
-### `TRANSFORM_DATA,<int>
+### `TRANSFORM_DATA,<int>`
 Extra information for transform mechanism
 * 0 - No extra data
 * 1 - gives the cell that needs to be in contact for a transformation
