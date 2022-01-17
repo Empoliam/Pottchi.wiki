@@ -1,4 +1,4 @@
-# Running a custom simulation:
+# Running a custom simulation
 
 Each simulation requires a cfg file describing the behaviour of the system, and a pgm file, which describes the initial layout of the sim. These files should have the same name, and be in the same directory:
 
@@ -15,27 +15,53 @@ To run the test demo in the above configuration, simply run `.\Pottchi.exe .\dem
 
 # Config structure
 
-There is no mandated order to setting up the config, but it's generally sensible to set the simulation parameters first. If not, then you might find that timings are totally wrong, because the "MCS_HOUR_EST" parameter is used to determine things like cell divisions, and if you don't set it first, it will default to something else and cause problems.
+There is no mandated order to setting up the config, but it's generally sensible to set the simulation parameters first. If not, then you might find that timings are totally wrong, because the "MCS_HOUR_EST" parameter is used to determine things like cell divisions, and if you don't set it first, it will default to something else and cause problems. All booleans are 0 for false, 1 for true.
 
 # Simualtion parameters
 
 All have the prefix SIM_PARAM
 
-### SIM_PARAM,MAX_MCS,\<int\>
+### `SIM_PARAM,MAX_MCS,<int>`
 Number of MCS to run before terminating
-### SIM_PARAM,PIXEL_SCALE\<int\>
+### `SIM_PARAM,PIXEL_SCALE<int>`
 How many pixels wide/tall a subcell should be drawn
-### SIM_PARAM,DELAY,\<int\>
+### `SIM_PARAM,DELAY,<int>`
 Artificial delay for simulation between MCS, in ms
-### SIM_PARAM,FPS,\<int\>
+### `SIM_PARAM,FPS,<int>`
 Render FPS
-### SIM_PARAM,MCS_HOUR_EST,\<int\>
+### `SIM_PARAM,MCS_HOUR_EST,<int>`
 Number of MCS in an "hour" of simulation time
-### SIM_PARAM,BOLTZ_TEMP,\<double\>
+### `SIM_PARAM,BOLTZ_TEMP,<double>`
 Boltzmann temperature, determines likelihood of unfavourable energy changes. "Jigglyness parameter" if you like.
-### SIM_PARAM,OMEGA,\<double\>
+### `SIM_PARAM,OMEGA,<double>`
 Relative importance of adhesion term
-### SIM_PARAM,LAMBDA,\<double\>
+### `SIM_PARAM,LAMBDA,<double>`
 Relative importance of volume term
-### SIM_PARAM,SIGMA,\<double\>
-Relative importance of surface term (super janky, recommend 0)
+### `SIM_PARAM,SIGMA,<double>`
+Relative importance of surface term (super janky, recommend 0 to disable)
+
+## Cell type definitions
+Start a definition with `CELL_TYPE,<ID>`, end with `END_TYPE`. No need to define in order, but ID's should be unique. This will not throw an exception, but you will get undesired, unpredictable behaviour. Cell type 0 is assumed to be a boundary, and will be the border of the simulation. 1 is typically the extracellular medium.
+### `J,<double<:>>`
+The adhesion matrix row for this cell type. Separate each coefficient with a colon. Entry 0 corresponds to the adhesion with cell type 0, and so on.
+### `DO_DIVIDE,<bool>`
+Does this cell type divide?
+### `IS_STATIC,<bool>`
+If true, this cell type will not participate in cell swaps, but will still contribute to hamiltonian terms
+### `IGNORE_VOLUME,<bool>`
+Ignore this cell type in calculation of the volume term of the hamiltonian
+### `IGNORE_SURFACE,<bool>`
+Ignore this cell type in calculation of the surface term of the hamiltonian
+### `COLOUR,<int>`
+Use the designated colour scheme generator for cells of this type
+### `DIV_MEAN,<double>`
+Mean time between divisions, hours
+### `DIV_SD,<double>`
+Standard deviation of division times, hours
+### `DIV_MIN_VOL,<int>`
+Minimum number of subcells required for division to occur
+### `DIV_TYPE,<int>`
+Type of division to undergo.
+* 0 - Mitosis on random axis
+* 1 - Short axis mitosis
+* 2 - Short axis cleavage
