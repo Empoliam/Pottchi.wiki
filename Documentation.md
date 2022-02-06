@@ -101,13 +101,13 @@ Transform mechanism
 * 0 - All cells of the target type will become the destination type
 * 1 - Cells will transform if they are contacting a certain type of cell
 * 2 - Cells transform with a given probability
-* 3 - A random subcell of the given type transforms to the desired _supercell_ with a given probability. Requires that the target supercell be defined initially.
+* 3 - A random subcell of the given type transforms to a new cell with the same definition as the specified _supercell_ with a given probability. Requires that the target supercell be defined initially.
 ### `TRANSFORM_DATA,<int>`
 Extra information for transform mechanism
 * 0 - No extra data
 * 1 - gives the cell that needs to be in contact for a transformation
 * 2 - gives the probability of a given cell transforming, in percent
-* 3 - gives the probability of a given subcell transforming, in percent
+* 3 - No extra data
 ### `WAIT_FOR_OTHER,<bool>`
 Should another event occur before the timer starts? If not, start timer on simulation begin.
 ### `EVENT_TO_WAIT,<int>`
