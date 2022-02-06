@@ -21,16 +21,16 @@ There is no mandated order to setting up the config, but it's generally sensible
 
 All have the prefix SIM_PARAM
 
-### `SIM_PARAM,MAX_MCS,<int>`
-Number of MCS to run before terminating
+### `SIM_PARAM,MCS_HOUR_EST,<int>`
+Number of MCS in an "hour" of simulation time. You should set this first, or suffer weirdness
+### `SIM_PARAM,MAX_HOURS,<double>`
+Set simulation runtime
 ### `SIM_PARAM,PIXEL_SCALE<int>`
 How many pixels wide/tall a subcell should be drawn
 ### `SIM_PARAM,DELAY,<int>`
 Artificial delay for simulation between MCS, in ms
 ### `SIM_PARAM,FPS,<int>`
 Render FPS
-### `SIM_PARAM,MCS_HOUR_EST,<int>`
-Number of MCS in an "hour" of simulation time
 ### `SIM_PARAM,BOLTZ_TEMP,<double>`
 Boltzmann temperature, determines likelihood of unfavourable energy changes. "Jigglyness parameter" if you like.
 ### `SIM_PARAM,OMEGA,<double>`
