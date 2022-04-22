@@ -1,4 +1,4 @@
-At present, I don't distribute any precompiled binaries for the most up to date version of Pottchi, so it has to be built from source. The project ships with a CMakeLists file that most likely works on your system. Building the project requires both SDL2 and SDL2_image, and you can find a rough guide for installing everything [here](TODO).
+At present, I don't distribute any precompiled binaries for the most up to date version of Pottchi, so it has to be built from source. The project ships with a CMakeLists file that most likely works on your system. Building the project requires both SDL2 and SDL2_image, and you can find a rough guide for installing everything [here](Build Guide).
 
 Once you've built Pottchi, you'll find three files that will let you run a default simulation right off the bat: the binary, called "Pottchi", and two default configuration files "default.cfg" and "default.pgm". On windows, you will also need the SDL2 dlls, which should be in the build folder. You can move these files anywhere you like, as long as they're all together in the same directory.
 
