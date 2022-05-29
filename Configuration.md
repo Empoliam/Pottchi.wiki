@@ -48,3 +48,58 @@ Close the program automatically when the simulation completes. You probably want
 #### ``` IMAGE (string, "default") ```
 
 The name of the image file that should set up the initial condition of the simulation. Don't include the suffix ".pgm".
+
+## Cell Type Definition
+
+Cell type definitions start with a line of the form ``` CELL_TYPE,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_TYPE ``` is reached.
+
+#### ``` J ([double], no default)```
+
+The row of the adhesion matrix associated with this cell. Each element of the matrix is separated by a colon. See the default config file for an example definition.
+
+#### ``` DO_DIVIDE (bool, false) ```
+
+Does this cell type divide? If false, ignore all division checks for cells of this type.
+
+#### ``` IS_STATIC (bool, false) ```
+
+Is this cell type static? If true, the cell behaves like a solid boundary, and any copy attemtps involving subcells of this type are aborted.
+
+#### ``` IGNORE_VOLUME (bool, false) ```
+
+If true, the target volume of this cell is not considered when calculating the Hamiltonian. For example, typically you would not want the volume of the medium to affect the simulation.
+
+#### ``` IGNORE_SURFACE (bool, false) ```
+
+If true, the target surface of this cell is not considered when calculating the Hamiltonian.
+
+#### ``` DIV_MEAN (double, 0.0) ```
+
+The mean time between divisions for cells of this type
+
+#### ``` DIV_SD (double, 0.0) ```
+
+The standard deviation for division times of this cell type.
+
+#### ``` DIV_TYPE (uint, 0) ```
+
+The division regime for this cell type, as follows:
+* 0: Random axis division
+* 1: Short axis division
+* 2: Short axis cleavage
+
+#### ``` DIV_MIN_VOL (uint, 0)```
+
+Cells of this type must have at least this many subcells, or they will fail their next division attmept.
+
+#### ``` DIV_MIN_RATIO (double, 0.0)```
+
+The ratio between the long and short axis must be at least this large, or cells will fail their next division attempt.
+
+#### ``` COLOUR (uint, 0)```
+
+The ID of the colour generator that cells of this type should use.
+
+#### ``` COUNTABLE (bool, true) ```
+
+Should we count cells of this type in the total cell count when outputting data? If false, cells are ignored when doing a generic sum, but can still be counted if specifically requested.
