@@ -107,9 +107,16 @@ Should we count cells of this type in the total cell count when outputting data?
 ## Cell Death Event Definition
 Cell type definitions start with a line of the form ``` DEATH_EVENT,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
 
-#### ``` DEATH_TYPE (uint, 0) ```
+
+#### ``` TIME (uint, 0x7FFFFFF) ```
+How often to check this death criteria
+
+#### ``` TYPE (uint, 0) ```
 The death regime for this cell type, as follows:
 * 0: Random probabilistic death. Data structure: {int probability}
 
 #### ``` TARGET_TYPE (uint, 0) ```
 The cell type affected by this death regime.
+
+#### ``` DATA ([uint],0)
+Colon separated values, data structure described above for each type.
