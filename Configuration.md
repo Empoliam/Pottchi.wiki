@@ -118,5 +118,5 @@ The death regime for this cell type, as follows:
 #### ``` TARGET_TYPE (uint, 0) ```
 The cell type affected by this death regime.
 
-#### ``` DATA ([uint],0) ```
+#### ``` DATA ([double],0) ```
 Colon separated values, data structure described above for each type.
