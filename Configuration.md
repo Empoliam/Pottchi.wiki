@@ -103,3 +103,13 @@ The ID of the colour generator that cells of this type should use.
 #### ``` COUNTABLE (bool, true) ```
 
 Should we count cells of this type in the total cell count when outputting data? If false, cells are ignored when doing a generic sum, but can still be counted if specifically requested.
+
+## Cell Death Event Definition
+Cell type definitions start with a line of the form ``` DEATH_EVENT,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
+
+#### ``` DEATH_TYPE (uint, 0) ```
+The death regime for this cell type, as follows:
+* 0: Random probabilistic death. Data structure: {int probability}
+
+#### ``` TARGET_TYPE (uint, 0) ```
+The cell type affected by this death regime.
