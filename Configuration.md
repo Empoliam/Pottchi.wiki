@@ -105,7 +105,7 @@ The ID of the colour generator that cells of this type should use.
 Should we count cells of this type in the total cell count when outputting data? If false, cells are ignored when doing a generic sum, but can still be counted if specifically requested.
 
 ## Cell Death Event Definition
-Cell type definitions start with a line of the form ``` DEATH_EVENT,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
+Cell type definitions start with a line of the form ``` DEATH_DEFINE,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
 
 
 #### ``` TIME (uint, 0x7FFFFFF) ```
