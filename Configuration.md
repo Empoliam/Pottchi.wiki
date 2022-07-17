@@ -108,8 +108,8 @@ Should we count cells of this type in the total cell count when outputting data?
 Cell type definitions start with a line of the form ``` DEATH_DEFINE,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
 
 
-#### ``` TIME (uint, 0x7FFFFFF) ```
-How often to check this death criteria
+#### ``` double (uint, 0) ```
+How often to check this death criteria, in hours
 
 #### ``` TYPE (uint, 0) ```
 The death regime for this cell type, as follows:
