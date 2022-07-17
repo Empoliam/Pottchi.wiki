@@ -113,7 +113,9 @@ How often to check this death criteria
 
 #### ``` TYPE (uint, 0) ```
 The death regime for this cell type, as follows:
-* 0: Random probabilistic death. Data structure: {int probability}
+* 0: Random probabilistic death. Data structure: {probability}
+* 1: Neighbour weighted death. Data structure: {repressor type, strength modifier, max probability}
+* * The repressor type is the neighbour supercell type that will be counted when considering the likelihood of death. The strength modifier is effectively the number of neighbouring supercells that the strength saturates at, and the max probability is the saturation probability of death each time the event fires.
 
 #### ``` TARGET_TYPE (uint, 0) ```
 The cell type affected by this death regime.
