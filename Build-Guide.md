@@ -16,3 +16,6 @@ cd build
 cmake ../
 make
 ```
+
+#### Forced headless
+If your machine doesn't have a display, you can prevent initialization of SFML by running cmake with the argument ```-DCMAKE_SSH_HEADLESS```. This will compile without any of the sections that make use of SFML. At the moment, you still need to install SFML, but this will be fixed at a later date.
