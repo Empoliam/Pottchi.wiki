@@ -128,23 +128,43 @@ Map the colours in your PGM file to specific templates as follows:
 ## Cell Transform Events
 
 ####```TIME_MEAN```
+
 ####```TIME_SD```
+
 ####```TRANSFORM_FROM```
+
 ####```TRANSFORM_TO```
+
 ####```TRANSFORM_TYPE```
+
 ####```TRANSFORM_DATA```
+
 ####```WAIT_FOR_OTHER```
+
 ####```EVENT_TO_WAIT```
+
 ####```UPDATE_COLOUR```
+
 ####```UPDATE_DIV```
+
 ####```DO_REPEAT```
+
 ####```REPORT_FIRE```
+
 ####```VOLUME_MULT```
+
 
 ## Reporting
 
-####```
-####```
+####```TIME```
+
+####```TYPE```
+
+####```REPEAT```
+
+####```DATA```
+
+####```TEXT```
 
 ## Cell Death Event Definition
 Cell type definitions start with a line of the form ``` DEATH_DEFINE,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
