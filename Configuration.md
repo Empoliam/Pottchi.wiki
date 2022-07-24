@@ -104,9 +104,16 @@ The ID of the colour generator that cells of this type should use.
 
 Should we count cells of this type in the total cell count when outputting data? If false, cells are ignored when doing a generic sum, but can still be counted if specifically requested.
 
+## Colour scheme definition
+Colour schemes start with ```COLOUR_SCHEME,ID``` and end with ```END_COLOUR```. Provide minimum and maximum values for the RGB values like so:
+```
+R,[MIN_R],[MAX_R]
+G,[MIN_G],[MAX_G]
+B,[MIN_B],[MAX_B]
+```
+
 ## Cell Death Event Definition
 Cell type definitions start with a line of the form ``` DEATH_DEFINE,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
-
 
 #### ``` TIME double (uint, 0) ```
 How often to check this death criteria, in hours
