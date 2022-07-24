@@ -112,7 +112,7 @@ G,[MIN_G],[MAX_G]
 B,[MIN_B],[MAX_B]
 ```
 ## Cell Template Specification
-In order for the software to understand your initial conditions, and also if you need to create any specific cells after the simulation starts, you must define some templates that can be loaded on demand. It is critical that you define which supercells correspond to the medium and border of the simulation, as well as specify which colours correspond to which template in your PGM. A template begins with ```TEMPLATE,ID``` and ends with ```END_TEMPLATE```.
+In order for the software to understand your initial conditions, and also if you need to create any specific cells after the simulation starts, you must define some templates that can be loaded on demand. It is critical that you define which supercells correspond to the medium and border of the simulation. A template begins with ```TEMPLATE,ID``` and ends with ```END_TEMPLATE```.
 
 #### ```TYPE (int, 0)```
 Type of cell to create
@@ -120,6 +120,10 @@ Type of cell to create
 Volume of cell to create
 #### ```SPECIAL (int,0)```
 Set to 1 for border, 2 for medium
+
+## Cell Colour Mapping
+Map the colours in your PGM file to specific templates as follows:
+```MAP_TEMPLATE,[COLOUR],[TEMPLATE_ID]```
 
 ## Cell Death Event Definition
 Cell type definitions start with a line of the form ``` DEATH_DEFINE,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
