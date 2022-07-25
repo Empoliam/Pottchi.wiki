@@ -129,19 +129,31 @@ Map the colours in your PGM file to specific templates as follows:
 
 ## Cell Transform Events
 
-#### ```TIME_MEAN```
+#### ```TIME_MEAN (double, 0)```
+Mean time for transform event firing, in hours.
 
-#### ```TIME_SD```
+#### ```TIME_SD (double, 0)```
+Standard deviation of transform event, in hours.
 
-#### ```TRANSFORM_FROM```
+#### ```TRANSFORM_FROM (int, 0)```
+Type of cell targeted by transform event.
 
-#### ```TRANSFORM_TO```
+#### ```TRANSFORM_TO (int, 0)```
+Type of cell that will be transformed into
 
-#### ```TRANSFORM_TYPE```
+#### ```TRANSFORM_TYPE (int, 0)```
+Transform event criteria:
+* 1: Global: all cells of target type transform
+* 2: Neighbour conditional: all cells of target type, with neighbours of type specified in "data", transform
+* 3:
+* 4:
+* 5:
+* 6:
 
-#### ```TRANSFORM_DATA```
+#### ```TRANSFORM_DATA ([int])```
+Colon seperated data values, as described above.
 
-#### ```WAIT_FOR_OTHER```
+#### ```WAIT_FOR_OTHER (bool, false)```
 
 #### ```EVENT_TO_WAIT```
 
