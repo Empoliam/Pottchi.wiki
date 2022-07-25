@@ -2,6 +2,8 @@ The configuration file has several sections, listed below. The simulation techni
 
 At the moment, error handling is not great (read: nonexistent). If your simulation throws a segfault, it's almost certainly an error in the configuration, and you should check that you've not used the wrong kind of data when specifying a tag.
 
+Booleans are 0 for false, 1 for true.
+
 ## Global configuration
 These options define parameters that affect the entire simulation, rather than individual cells. They need to be prefixed with ``` SIM_PARAM ```, taking the form ``` PREFIX,TAG,DATA ```, eg. ``` SIM_PARAM,MCS_HOUR_EST,500 ```.
 
@@ -156,15 +158,26 @@ Map the colours in your PGM file to specific templates as follows:
 
 ## Reporting
 
-#### ```TIME```
+#### ```TIME (double, 0)```
+Time, in hours, between report criteria tests.
 
-#### ```TYPE```
+#### ```TYPE (int, 0)```
+Report criteria type:
+* 0: Unconditional, adds the report text to the log enrty at the specified time.
+* 1: Count all living cells with the "countable" field set true.
+* 2: Check if a cell of type data[0] is touching type data[1]
+* 3: Count all living cells of type data[0]
+* 4: Check if any supercells of type data[0] are not touching a cell of type data[1]
+* 5: Count cells of type data[0] touching cells of type data[1]
 
-#### ```REPEAT```
+#### ```REPEAT (bool, false)```
+Should this report fire again after triggering? If yes, the report will fire at the specified interval until the end of the simulation.
 
-#### ```DATA```
+#### ```DATA ([double],0)```
+Colon seperated values, definining data required by reports as defined above.
 
-#### ```TEXT```
+#### ```TEXT (String)```
+Text printed when this event fires.
 
 ## Cell Death Event Definition
 Cell type definitions start with a line of the form ``` DEATH_DEFINE,ID ```. All following lines are assumed to refer to the cell definition, until ``` END_DEATH ``` is reached.
