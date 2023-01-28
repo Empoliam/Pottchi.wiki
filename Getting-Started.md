@@ -6,4 +6,4 @@ To run the default configuration, simply execute "Pottchi" or "Pottchi.exe". To 
 
 When the simulation completes, it will create two files, both with the same name. The first is an image of the simulation in its final state, and the second is a log file, which contains any reports you requested in the config file. See [here](TODO) for more information on log files.
 
-The default configuration file produces what could be considered some rough analogue of a human or mouse blastocyst. You can find out more about this [here](TODO).
+The default configuration file produces what an analogue of a human or mouse blastocyst. You can find out more about this [here](TODO).
