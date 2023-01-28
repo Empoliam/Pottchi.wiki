@@ -18,4 +18,4 @@ make
 ```
 
 #### Forced headless
-If your machine doesn't have a display, you can prevent initialization of SFML by running cmake with the argument ```-DCMAKE_SSH_HEADLESS=ON```. This will compile without any of the sections that make use of SFML. This will also disable the image output, but if you still want this you can enable uncompressed PNG output with the cmake argument ```-DCMAKE_TINY_OUTPUT=ON```.
+If your machine doesn't have a display, you can prevent initialization of SFML by running cmake with the argument ```-DCMAKE_SSH_HEADLESS=ON```. This will compile without any of the sections that make use of SFML. This will also disable the image output, but if you still want this you can enable uncompressed PNG output with the cmake argument ```-DCMAKE_TINY_OUT=ON```.
